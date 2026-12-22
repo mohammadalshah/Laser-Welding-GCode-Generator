@@ -1,5 +1,7 @@
 # G-Code Generator v1.0.0
 
+[![DOI](https:/zenodo.org/badge/DOI/10.5281/zenodo.25544595.svg)](https://doi.org/10.5281/zenodo.25544595)
+
 Generate and preview laser melting paths for a laser welding machine in millimetres using absolute coordinates.
 
 G-Code Generator was developed as a tool in a PhD research to help plan laser melting experiments. The Windows application generates G-code, displays an animated track preview, and saves the program as a .tap or .txt file.
