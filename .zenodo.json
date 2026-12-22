@@ -1,0 +1,21 @@
+{
+  "title": "G-Code Generator for Laser Welding Applications",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "<p>G-Code Generator is an open-source software application developed to support experimental investigations conducted as part of PhD research in laser melting. The software enables the generation, visualization, and export of G-code for laser welding applications. It supports configurable scanning patterns, laser travel speed, track overlap, and dwell time between scanning regions. Version 1.0.0 is a Windows desktop application developed using C++/CLI and Windows Forms, featuring square-grid and rectangular scanning strategies with animated toolpath visualization.</p>",
+  "creators": [
+    { "name": "Alshah, Mohammad" }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Laser welding",
+    "Laser melting",
+    "G-code generation",
+    "Laser processing",
+    "Scanning strategy",
+    "Toolpath generation",
+    "Computer-aided manufacturing",
+    "Research software",
+    "C++/CLI"
+  ]
+}
