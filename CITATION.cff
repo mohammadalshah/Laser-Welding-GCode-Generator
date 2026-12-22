@@ -1,0 +1,20 @@
+cff-version: "1.2.0"
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "G-Code Generator for Laser Welding Applications"
+authors:
+  - family-names: "Alshah"
+    given-names: "Mohammad"
+version: "1.0.0"
+license: MIT
+abstract: >-
+  G-Code Generator was developed to plan laser melting experiments. 
+  This C++/CLI Windows application generates, previews, and exports 
+  G-code for square-grid and rectangular scanning patterns. Users can 
+  adjust travel speed, track overlap, and the pause between grid cells.
+keywords:
+  - laser welding
+  - G-code generation
+  - toolpath visualization
+  - scanning patterns
+  - research software
