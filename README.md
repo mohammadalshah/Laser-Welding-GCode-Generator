@@ -1,4 +1,4 @@
-# G-Code Generator v1.0.0
+# G-Code Generator
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25544595.svg)](https://doi.org/10.5281/zenodo.25544595)
 
