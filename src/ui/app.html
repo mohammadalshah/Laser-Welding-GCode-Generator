@@ -1,0 +1,297 @@
+<div style="min-height:100vh;display:flex;justify-content:center;padding:24px 16px;box-sizing:border-box">
+<div style="width:100%;max-width:1100px;display:flex;flex-direction:column;background:#ECF1F4;border:1px solid #C9D3DA;box-shadow:0 8px 24px rgba(30,50,60,.08)">
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#FFFFFF;border-bottom:1px solid #D5DEE4">
+<div class="row-10">
+<div style="width:14px;height:14px;background:#206E85"></div>
+<span style="font-size:14px;font-weight:600;color:#26343B;white-space:nowrap">{{ t.appTitle }}</span>
+<span style="font-size:11px;padding:2px 6px;border:1px solid #B8C4CC;color:#55636C;font-family:Consolas,ui-monospace,monospace">v2.0.0</span>
+</div>
+<div style="display:flex;border:1px solid #B8C4CC">
+<button onClick="{{ langEn }}" aria-pressed="{{ lEnOn }}" style="padding:4px 10px;border:none;font:600 12px 'Segoe UI',system-ui,sans-serif;cursor:pointer;background:{{ lEnBg }};color:{{ lEnFg }}">EN</button>
+<button onClick="{{ langRu }}" aria-pressed="{{ lRuOn }}" style="padding:4px 10px;border:none;border-left:1px solid #B8C4CC;font:600 12px 'Segoe UI',system-ui,sans-serif;cursor:pointer;background:{{ lRuBg }};color:{{ lRuFg }}">RU</button>
+</div>
+</div>
+
+<div role="tablist" style="display:flex;flex-wrap:wrap;gap:2px;padding:10px 12px 0;border-bottom:1px solid #C9D3DA">
+<button onClick="{{ tab0 }}" role="tab" aria-selected="{{ t0sel }}" class="tab" style="background:{{ t0bg }};color:{{ t0fg }}">{{ t.tabSquare }}</button>
+<button onClick="{{ tab4 }}" role="tab" aria-selected="{{ t4sel }}" class="tab" style="background:{{ t4bg }};color:{{ t4fg }}">{{ t.tabShapes }}</button>
+<button onClick="{{ tab5 }}" role="tab" aria-selected="{{ t5sel }}" class="tab" style="background:{{ t5bg }};color:{{ t5fg }}">{{ t.tabText }}</button>
+<button onClick="{{ tab2 }}" role="tab" aria-selected="{{ t2sel }}" class="tab" style="background:{{ t2bg }};color:{{ t2fg }}">{{ t.tabMachine }}</button>
+<button onClick="{{ tab3 }}" role="tab" aria-selected="{{ t3sel }}" class="tab" style="background:{{ t3bg }};color:{{ t3fg }}">{{ t.tabAbout }}</button>
+</div>
+
+<div style="background:#F4F7F9;padding:20px;flex:1">
+<template data-if="ready">
+
+<template data-if="isJob">
+<div data-screen-label="Job" style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<template data-if="isShapeTab">
+<label class="field">{{ t.shape }}<select value="{{ selectedShape }}" onChange="{{ pickShape }}" class="select"><template data-for="shapeOpts" data-as="s"><option value="{{ s.v }}">{{ s.label }}</option></template></select></label>
+</template>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;background:#FFFFFF;border:1px solid #D5DEE4">
+<span class="muted">{{ t.preset }}</span>
+<select value="{{ job.preset }}" onChange="{{ pickPreset }}" style="flex:1 1 140px;min-width:0;height:30px;border:1px solid #B8C4CC;background:#fff;font:13px 'Segoe UI',system-ui,sans-serif;color:#26343B">
+<option value="">{{ t.presetNone }}</option>
+<template data-for="presetList" data-as="p"><option value="{{ p.name }}">{{ p.name }}</option></template>
+</select>
+<template data-if="naming">
+<input value="{{ nameDraft }}" onChange="{{ editName }}" onKeyDown="{{ nameKey }}" placeholder="{{ t.presetName }}" style="flex:1 1 120px;min-width:0;height:30px;padding:0 8px;border:1px solid #B8C4CC;font:13px 'Segoe UI',system-ui,sans-serif;box-sizing:border-box">
+<button onClick="{{ confirmPreset }}" style="white-space:nowrap;flex:none;height:30px;padding:0 12px;background:#206E85;color:#fff;border:none;font:600 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer">{{ t.ok }}</button>
+<button onClick="{{ cancelPreset }}" style="white-space:nowrap;flex:none;height:30px;padding:0 12px;background:#fff;color:#55636C;border:1px solid #B8C4CC;font:600 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer">{{ t.cancel }}</button>
+</template>
+<template data-if="notNaming">
+<button onClick="{{ startPreset }}" style="white-space:nowrap;flex:none;height:30px;padding:0 12px;background:#fff;color:#206E85;border:1px solid #206E85;font:600 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer">{{ t.presetSave }}</button>
+<template data-if="job.preset">
+<button onClick="{{ deletePreset }}" style="white-space:nowrap;flex:none;height:30px;padding:0 12px;background:#fff;color:#9A2F1E;border:1px solid #E8B7AC;font:600 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer">{{ t.presetDelete }}</button>
+</template>
+</template>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span class="caption">{{ t.parameters }}</span>
+<span title="{{ t.commaTip }}" style="display:flex;align-items:center;gap:6px;font-size:12px;color:#206E85;cursor:help"><span style="width:18px;height:18px;border-radius:50%;background:#206E85;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">!</span>{{ t.commaHint }}</span>
+</div>
+
+<template data-if="isSquare">
+<div class="grid">
+<label class="field">{{ t.side }}<input id="f-side" value="{{ f.side }}" onChange="{{ on.side }}" onBlur="{{ blur.side }}" class="input"></label>
+<label class="field">{{ t.cell }}<input id="f-cell" value="{{ f.cell }}" onChange="{{ on.cell }}" onBlur="{{ blur.cell }}" class="input"></label>
+<label class="field">{{ t.speed }}<input id="f-F" value="{{ f.F }}" onChange="{{ on.F }}" onBlur="{{ blur.F }}" class="input"></label>
+<label class="field">{{ t.wait }}<input id="f-t" value="{{ f.t }}" onChange="{{ on.t }}" onBlur="{{ blur.t }}" class="input"></label>
+<label class="field">{{ t.overlap }}<input id="f-o" value="{{ f.o }}" onChange="{{ on.o }}" onBlur="{{ blur.o }}" class="input"></label>
+</div>
+</template>
+
+<template data-if="isRectangle">
+<div class="grid">
+<label class="field">{{ t.length }}<input id="f-l" value="{{ f.l }}" onChange="{{ on.l }}" onBlur="{{ blur.l }}" class="input"></label>
+<label class="field">{{ t.width }}<input id="f-d" value="{{ f.d }}" onChange="{{ on.d }}" onBlur="{{ blur.d }}" class="input"></label>
+<label class="field">{{ t.overlap }}<input id="f-o" value="{{ f.o }}" onChange="{{ on.o }}" onBlur="{{ blur.o }}" class="input"></label>
+<label class="field">{{ t.speed }}<input id="f-F" value="{{ f.F }}" onChange="{{ on.F }}" onBlur="{{ blur.F }}" class="input"></label>
+</div>
+<div class="stack-8">
+<span class="muted">{{ t.direction }}</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px 24px">
+<label class="check-label"><input type="checkbox" checked="{{ job.rl }}" onChange="{{ toggleRL }}" class="check">{{ t.rl }}</label>
+<label class="check-label"><input type="checkbox" checked="{{ job.td }}" onChange="{{ toggleTD }}" class="check">{{ t.td }}</label>
+</div>
+</div>
+</template>
+
+<template data-if="isShapes">
+<div class="grid">
+<label class="field">{{ t.origin }}<select value="{{ job.origin }}" onChange="{{ pickOrigin }}" class="select"><option value="center">{{ t.originCenter }}</option><option value="corner">{{ t.originCorner }}</option></select></label>
+</div>
+<div class="grid">
+<template data-for="dims" data-as="d"><label class="field">{{ d.label }}<input id="{{ d.id }}" value="{{ d.value }}" onChange="{{ d.on }}" onBlur="{{ d.blur }}" class="input"></label></template>
+<label class="field">{{ t.speed }}<input id="f-F" value="{{ f.F }}" onChange="{{ on.F }}" onBlur="{{ blur.F }}" class="input"></label>
+<label class="field">{{ t.wait }}<input id="f-t" value="{{ f.t }}" onChange="{{ on.t }}" onBlur="{{ blur.t }}" class="input"></label>
+<label class="field">{{ t.overlap }}<input id="f-o" value="{{ f.o }}" onChange="{{ on.o }}" onBlur="{{ blur.o }}" class="input"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px">
+<div class="field">{{ t.fill }}
+<div style="display:flex;border:1px solid #206E85">
+<button onClick="{{ fillHatch }}" aria-pressed="{{ fhOn }}" style="height:32px;padding:0 14px;border:none;font:600 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer;background:{{ fhBg }};color:{{ fhFg }}">{{ t.fillHatch }}</button>
+<button onClick="{{ fillConc }}" aria-pressed="{{ fcOn }}" style="height:32px;padding:0 14px;border:none;border-left:1px solid #206E85;font:600 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer;background:{{ fcBg }};color:{{ fcFg }}">{{ t.fillConc }}</button>
+</div>
+</div>
+<template data-if="isHatch">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;width:180px">{{ t.angle }}<input id="f-angle" value="{{ f.angle }}" onChange="{{ on.angle }}" onBlur="{{ blur.angle }}" class="input"></label>
+</template>
+<label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;height:32px"><input type="checkbox" checked="{{ job.contour }}" onChange="{{ toggleContour }}" class="check">{{ t.contourFirst }}</label>
+</div>
+<span class="hint">{{ shapeNote }}</span>
+</template>
+
+<template data-if="isText">
+<label class="field">{{ t.textInput }}<textarea id="f-txt" value="{{ f.txt }}" onChange="{{ on.txt }}" placeholder="{{ t.textPlaceholder }}" spellcheck="false" style="min-height:76px;resize:vertical;padding:8px 10px;border:1px solid #B8C4CC;background:#fff;font:15px/1.4 Consolas,ui-monospace,monospace;color:#26343B;box-sizing:border-box;width:100%"></textarea></label>
+<div style="display:flex;flex-wrap:wrap;gap:14px 24px">
+<div class="field">{{ t.style }}
+<div class="seg"><button onClick="{{ styleLine }}" class="seg-btn-first" aria-pressed="{{ slOn }}" style="background:{{ slBg }};color:{{ slFg }}">{{ t.styleLine }}</button>
+<button onClick="{{ styleFilled }}" class="seg-btn" aria-pressed="{{ sfOn }}" style="background:{{ sfBg }};color:{{ sfFg }}">{{ t.styleFilled }}</button></div>
+</div>
+<div class="field">{{ t.align }}
+<div class="seg"><button onClick="{{ alignL }}" class="seg-btn-first" aria-pressed="{{ aLOn }}" style="background:{{ aLBg }};color:{{ aLFg }}">{{ t.alignL }}</button>
+<button onClick="{{ alignC }}" class="seg-btn" aria-pressed="{{ aCOn }}" style="background:{{ aCBg }};color:{{ aCFg }}">{{ t.alignC }}</button>
+<button onClick="{{ alignR }}" class="seg-btn" aria-pressed="{{ aROn }}" style="background:{{ aRBg }};color:{{ aRFg }}">{{ t.alignR }}</button></div>
+</div>
+</div>
+<div class="grid">
+<label class="field">{{ t.charHeight }}<input id="f-H" value="{{ f.H }}" onChange="{{ on.H }}" onBlur="{{ blur.H }}" class="input"></label>
+<label class="field">{{ t.letterSpacing }}<input id="f-sp" value="{{ f.sp }}" onChange="{{ on.sp }}" onBlur="{{ blur.sp }}" class="input"></label>
+<label class="field">{{ t.lineSpacing }}<input id="f-ls" value="{{ f.ls }}" onChange="{{ on.ls }}" onBlur="{{ blur.ls }}" class="input"></label>
+<label class="field">{{ t.speed }}<input id="f-F" value="{{ f.F }}" onChange="{{ on.F }}" onBlur="{{ blur.F }}" class="input"></label>
+<label class="field">{{ t.rotation }}<input id="f-rot" value="{{ f.rot }}" onChange="{{ on.rot }}" onBlur="{{ blur.rot }}" class="input"></label>
+<label class="field">{{ t.origin }}<select value="{{ job.origin }}" onChange="{{ pickTextOrigin }}" class="select"><option value="corner">{{ t.originTextCorner }}</option><option value="center">{{ t.originTextCenter }}</option></select></label>
+</div>
+<template data-if="isFilled">
+<div class="grid">
+<label class="field">{{ t.strokeWidth }}<input id="f-sw" value="{{ f.sw }}" onChange="{{ on.sw }}" onBlur="{{ blur.sw }}" class="input"></label>
+<label class="field">{{ t.overlap }}<input id="f-o" value="{{ f.o }}" onChange="{{ on.o }}" onBlur="{{ blur.o }}" class="input"></label>
+<label class="field">{{ t.angle }}<input id="f-angle" value="{{ f.angle }}" onChange="{{ on.angle }}" onBlur="{{ blur.angle }}" class="input"></label>
+</div>
+</template>
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px;background:#FFFFFF;border:1px dashed rgb(196,140,60)">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 20px">
+<div class="field">{{ t.refShape }}
+<div class="seg">
+<button onClick="{{ refNone }}" class="seg-btn-first" aria-pressed="{{ rNOn }}" style="background:{{ rNBg }};color:{{ rNFg }}">{{ t.refNone }}</button>
+<button onClick="{{ refCircle }}" class="seg-btn" aria-pressed="{{ rCOn }}" style="background:{{ rCBg }};color:{{ rCFg }}">{{ t.refCircle }}</button>
+<button onClick="{{ refRect }}" class="seg-btn" aria-pressed="{{ rROn }}" style="background:{{ rRBg }};color:{{ rRFg }}">{{ t.refRect }}</button>
+</div>
+</div>
+<template data-if="isRefCircle">
+<label class="field-narrow">{{ t.refDiameter }}<input id="f-refD" value="{{ f.refD }}" onChange="{{ on.refD }}" onBlur="{{ blurRef.refD }}" class="input"></label>
+</template>
+<template data-if="isRefRect">
+<label class="field-narrow">{{ t.refW }}<input id="f-refW" value="{{ f.refW }}" onChange="{{ on.refW }}" onBlur="{{ blurRef.refW }}" class="input"></label>
+<label class="field-narrow">{{ t.refH }}<input id="f-refH" value="{{ f.refH }}" onChange="{{ on.refH }}" onBlur="{{ blurRef.refH }}" class="input"></label>
+</template>
+</div>
+<span class="hint">{{ t.refNote }}</span>
+</div>
+<span class="hint">{{ t.textNote }}</span>
+</template>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button onClick="{{ gen }}" class="btn-primary">{{ t.generate }}</button>
+<button onClick="{{ save }}" disabled="{{ noLines }}" class="btn-secondary">{{ t.save }}</button>
+</div>
+
+<template data-for="notes" data-as="n">
+<div style="font-size:13px;line-height:1.45;padding:8px 10px;border:1px solid {{ n.border }};background:{{ n.bg }};color:{{ n.fg }}">{{ n.text }}</div>
+</template>
+<template data-if="job.confirm">
+<button onClick="{{ genForce }}" style="align-self:flex-start;height:36px;padding:0 14px;background:#fff;color:#7A5A10;border:1px solid #E6D3A0;font:600 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer">{{ t.generateAnyway }}</button>
+</template>
+
+<template data-if="stats">
+<div style="display:flex;flex-direction:column;gap:10px;padding:14px;background:#FFFFFF;border:1px solid #D5DEE4">
+<span class="caption">{{ t.estimate }}</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px">
+<div class="stack-2"><span class="hint">{{ t.estTime }}</span><span style="font:600 18px Consolas,ui-monospace,monospace;color:#206E85">{{ stats.time }}</span></div>
+<div class="stack-2"><span class="hint">{{ t.estCut }}</span><span class="stat-value">{{ stats.cut }}</span></div>
+<div class="stack-2"><span class="hint">{{ t.estRapid }}</span><span class="stat-value">{{ stats.rapid }}</span></div>
+<div class="stack-2"><span class="hint">{{ t.estDwell }}</span><span class="stat-value">{{ stats.dwell }}</span></div>
+<div class="stack-2"><span class="hint">{{ t.estLines }}</span><span class="stat-value">{{ stats.lines }}</span></div>
+</div>
+<span class="hint">{{ stats.note }}</span>
+</div>
+</template>
+</div>
+
+<div style="flex:1 1 380px;min-width:260px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:14px;font-weight:600;color:#206E85">{{ t.preview }}</span>
+<canvas ref="{{ canvasRef }}" style="width:100%;aspect-ratio:5/4;border:1px solid #B8C4CC;background:#F8FAFC;display:block"></canvas>
+<div class="row-10">
+<button onClick="{{ togglePlay }}" class="btn-play">{{ playLabel }}</button>
+<input type="range" ref="{{ scrubRef }}" min="0" max="0" defaultValue="0" onChange="{{ onScrub }}" style="flex:1;min-width:0;accent-color:#206E85">
+</div>
+<span ref="{{ posRef }}" style="font:12px Consolas,ui-monospace,monospace;color:#55636C;min-height:16px"></span>
+<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#626C75">
+<span class="legend-item"><span style="width:8px;height:8px;border-radius:50%;background:rgb(80,160,90)"></span>{{ t.legendStart }}</span>
+<span class="legend-item"><span style="width:10px;height:10px;border-radius:50%;background:rgb(220,95,70)"></span>{{ t.legendHead }}</span>
+<span class="legend-item"><span style="width:18px;height:0;border-top:2px solid #206E85"></span>{{ t.legendCut }}</span>
+<span class="legend-item"><span style="width:18px;height:0;border-top:2px dashed rgb(150,160,168)"></span>{{ t.legendRapid }}</span>
+<template data-if="showRefLegend"><span class="legend-item"><span style="width:12px;height:12px;border:1.5px dashed rgb(196,140,60);background:rgba(196,140,60,0.10);box-sizing:border-box"></span>{{ t.legendRef }}</span></template>
+</div>
+</div>
+</div>
+
+<div class="stack-8">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+<span class="caption">{{ t.output }}</span>
+<span class="hint">{{ linesLabel }}</span>
+</div>
+<div ref="{{ listRef }}" onClick="{{ onListClick }}" style="height:320px;overflow:auto;border:1px solid #B8C4CC;background:#FAFCFD;padding:8px 0;box-sizing:border-box">
+<template data-if="hasLines">
+<div style="position:relative;min-width:max-content">
+<div ref="{{ hlRef }}" style="position:absolute;left:0;right:0;top:0;height:20px;background:rgba(32,110,133,.14);border-left:3px solid #206E85;display:none;pointer-events:none"></div>
+<template data-for="lines" data-as="ln">
+<div data-line="{{ ln.i }}" class="code-line"><span style="width:56px;flex:none;text-align:right;padding-right:14px;color:#9AA5AD;box-sizing:border-box;user-select:none">{{ ln.n }}</span><span style="white-space:pre;color:#26343B;padding-right:16px">{{ ln.s }}</span></div>
+</template>
+</div>
+</template>
+<template data-if="noLines">
+<div style="padding:4px 14px;font-size:13px;color:#5F6A73;font-style:italic">{{ t.emptyOutput }}</div>
+</template>
+</div>
+</div>
+</div>
+</template>
+
+<template data-if="isMachine">
+<div data-screen-label="Machine" style="max-width:760px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<h2 class="title">{{ t.machineTitle }}</h2>
+<span class="note">{{ t.machineSaved }}</span>
+</div>
+<p class="note">{{ t.profileHint }}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 20px">
+<label class="field">{{ t.header }}<textarea value="{{ m.header }}" onChange="{{ setM.header }}" spellcheck="false" class="code-input"></textarea></label>
+<label class="field">{{ t.footer }}<textarea value="{{ m.footer }}" onChange="{{ setM.footer }}" spellcheck="false" class="code-input"></textarea></label>
+<label class="field">{{ t.programMode }}
+<div style="display:flex;gap:8px">
+<select value="{{ m.programMode }}" onChange="{{ setM.programMode }}" style="flex:1;min-width:0;height:32px;border:1px solid #B8C4CC;background:#fff;font:13px 'Segoe UI',system-ui,sans-serif;color:#26343B">
+<option value="always">{{ t.progAlways }}</option><option value="never">{{ t.progNever }}</option>
+</select>
+<input disabled="{{ disableNumber }}" value="{{ m.programNumber }}" onChange="{{ setM.programNumber }}" style="width:90px;height:32px;padding:0 8px;border:1px solid #B8C4CC;font:13px Consolas,ui-monospace,monospace;box-sizing:border-box">
+</div>
+</label>
+<label class="field">{{ t.dwellFormat }}
+<select value="{{ m.dwellFormat }}" onChange="{{ setM.dwellFormat }}" style="height:32px;border:1px solid #B8C4CC;background:#fff;font:13px 'Segoe UI',system-ui,sans-serif;color:#26343B">
+<option value="s">{{ t.dwellS }}</option>
+<option value="s-dot">{{ t.dwellDot }}</option>
+<option value="s-decimal">{{ t.dwellDecimal }}</option>
+<option value="ms">{{ t.dwellMs }}</option>
+</select>
+</label>
+<label class="field">{{ t.rapidFeed }}<input value="{{ m.rapidFeed }}" onChange="{{ setM.rapidFeed }}" class="input-plain"><span class="hint">{{ t.rapidHint }}</span></label>
+<label class="field">{{ t.maxLines }}<input value="{{ m.maxLines }}" onChange="{{ setM.maxLines }}" class="input-plain"></label>
+</div>
+<div class="interpolation-panel">
+  <label class="field">{{ t.interpolation }}
+    <select id="interpolation" class="select" value="{{ m.interpolation }}" onChange="{{ setM.interpolation }}">
+      <option value="linear">{{ t.linearMode }}</option>
+      <option value="arc">{{ t.arcMode }}</option>
+    </select>
+  </label>
+  <template data-if="arcEnabled">
+    <label class="field">{{ t.arcDirection }}
+      <select id="arc-direction" class="select" value="{{ m.arcDirection }}" onChange="{{ setM.arcDirection }}">
+        <option value="ccw">{{ t.arcCCW }}</option>
+        <option value="cw">{{ t.arcCW }}</option>
+      </select>
+    </label>
+    <span class="arc-warning">{{ t.arcWarning }}</span>
+  </template>
+  <span class="note">{{ t.interpolationHint }}</span>
+</div>
+<button onClick="{{ resetMachine }}" style="align-self:flex-start;height:36px;padding:0 14px;background:#fff;color:#55636C;border:1px solid #B8C4CC;font:600 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer">{{ t.reset }}</button>
+</div>
+</template>
+
+<template data-if="isAbout">
+<div data-screen-label="About" style="max-width:680px;display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:1.55;color:#374148">
+<h2 class="title">{{ t.appTitle }}</h2>
+<span class="note">{{ t.version }}</span>
+<p style="margin:0;text-wrap:pretty">{{ t.aboutLead }}</p>
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px">
+<span class="strong">{{ t.tabSquare }}</span><span>{{ t.aboutSquare }}</span>
+<span class="strong">{{ t.tabShapes }}</span><span>{{ t.aboutShapes }}</span>
+<span class="strong">{{ t.tabText }}</span><span>{{ t.aboutText }}</span>
+<span class="strong">{{ t.tabMachine }}</span><span>{{ t.aboutMachine }}</span>
+<span class="strong">{{ t.developer }}</span><span>Mohammad Alshah</span>
+<span class="strong">{{ t.license }}</span><span>{{ t.licenseText }}</span>
+</div>
+</div>
+</template>
+
+</template>
+</div>
+</div>
+</div>
